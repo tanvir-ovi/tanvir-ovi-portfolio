@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T14:00:00.000Z",
+  "version": 82,
+  "profile": {
+    "name": "Tanvir Hossain Ovi",
+    "website": "https://tanvir-hossain-ovi.me/",
+    "scholar": "https://scholar.google.com/citations?user=n8SuOHUAAAAJ&hl=en"
+  },
+  "totals": {
+    "professorsContacted": 1035,
+    "replies": 190,
+    "positive": 37,
+    "generic": 66,
+    "negative": 87,
+    "awaiting": 823,
+    "bounced": 18,
+    "closed": 3,
+    "automatic": 1,
+    "applications": 28,
+    "submitted": 27,
+    "accepted": 1,
+    "rejected": 6,
+    "pending": 20,
+    "scholarships": 1
+  },
+  "offers": [
+    {
+      "id": "tokyo-2027",
+      "university": "Tokyo Metropolitan University",
+      "country": "Japan",
+      "department": "Department of Physical Therapy",
+      "school": "Graduate School of Human Health Sciences",
+      "degree": "Master’s",
+      "intake": "April 2027",
+      "decisionDate": "2026-11-27",
+      "scholarship": "Tokyo Global Partner Scholarship",
+      "funding": {
+        "currency": "JPY",
+        "monthlyStipend": 150000,
+        "months": 24,
+        "annualTuition": 520800,
+        "admissionFee": 282000,
+        "rateBdt": 0.77565,
+        "rateDate": "2026-12-03",
+        "rateSource": "https://www.bb.org.bd/econdata/exchange_rate/exchange_rate_03_12_2026.pdf",
+        "termsSource": "https://www.hs.tmu.ac.jp/extra/download.html?d=assets%2Ffiles%2Fdownload%2F3542%2F202704_Application_guideline_en.pdf",
+        "feesSource": "https://www.tmu.ac.jp/english/study_at_tmu",
+        "totalBdt": 3818990,
+        "stipendBdt": 2792340,
+        "feeWaiverBdt": 1026650,
+        "tuitionCovered": true,
+        "airfareCovered": true
+      }
+    }
+  ],
+  "fundingTotalBdt": 3818990
+}

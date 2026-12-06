@@ -243,6 +243,11 @@
       "description": "",
       "items": [
         {
+          "date": "27 Nov 2026",
+          "text": "Accepted to the master?s program in Physical Therapy at Tokyo Metropolitan University and awarded the Tokyo Global Partner Scholarship for April 2027 entry.",
+          "link": "https://tanvir-application-tracker.web.app/public#offers"
+        },
+        {
           "date": "Nov 2026",
           "text": "A co-authored study of imagined Bangla word-level speech recognition from EEG was published in Computer Speech & Language.",
           "link": "/research#bangla-word-level-speech"
