@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  ChartLineUp,
   ArrowSquareOut,
   ArrowUUpLeft,
   BracketsCurly,
@@ -527,6 +528,12 @@ export function Editor({ session, onSignedOut }: { session: Session; onSignedOut
                 </Btn>
               </span>
             ) : null}
+            <a
+              href="/admin/visitors"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-foreground-muted hover:bg-surface hover:text-foreground"
+            >
+              <ChartLineUp size={14} /> <span className="hidden sm:inline">Visitors</span>
+            </a>
             <a
               href="/"
               target="_blank"

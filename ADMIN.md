@@ -80,3 +80,40 @@ on this computer. Commit and push as usual.
 - Uploads must really be JPG, PNG, WebP, AVIF, GIF or PDF (checked by content,
   not file name), under 4 MB, and can only land in `public/uploads/` or the CV path.
 - `/admin` and `/api/` are excluded from search engines.
+
+## Visitors (/admin/visitors)
+
+A private dashboard of who visits the portfolio, Namirah's portfolio and the
+application tracker. Sign in with the same password as the editor, or use the
+**Visitors** button in the editor's top bar.
+
+It shows visitors, visits, page views, time on site and the share who left
+after one page, compared with the period before; a traffic chart; who is on the
+sites right now; the latest 80 visits with place, device, where they came from
+and every page they opened; and breakdowns by page, referrer, country, city,
+device, browser, OS, language and hour of the week. Times are Dhaka time.
+
+**Tracked links.** Add `?from=some-tag` to any link you send, for example
+`https://tanvir-hossain-ovi.me/research?from=mit-smith`. The "Make a
+tracked link" box builds these. Every visit through that link appears under
+"Your tracked links" with when it was opened and from which city.
+
+**How it works.** Each site loads `https://tanvir-hossain-ovi.me/insights.js`
+with a `data-site` name. It sends page views and time-on-page beacons to
+`/api/track`, which stores them in the `site-visitors` Neon Postgres database
+(connected in Vercel → Storage, `DATABASE_URL`). Only the sites listed in
+`src/lib/insights/sites.ts` are accepted. To add a site, list its host there and
+add this tag to its pages:
+
+```html
+<script defer src="https://tanvir-hossain-ovi.me/insights.js" data-site="tracker"></script>
+```
+
+**Privacy.** No cookies. Country and city come from Vercel's network edge; the
+IP address itself is never stored. A random ID in the visitor's browser lets
+repeat visits be counted. Bots and automated browsers are skipped. Anyone can
+opt out on a site with `?insights=off` (undo with `?insights=on`); the
+dashboard has a button to leave out your own visits.
+
+Vercel's own Web Analytics is also on for the Vercel projects (Analytics tab in
+Vercel). It keeps 30 days on the free plan.

@@ -92,6 +92,16 @@ export function Footer() {
         <p className="text-xs text-foreground-faint">
           © {new Date().getFullYear()} {profile.name}. {site.nav.footerNote}
         </p>
+        <p className="mt-2 text-[0.68rem] leading-relaxed text-foreground-faint">
+          This site counts visits without cookies: the page, the site that linked here, country and city, device
+          and a random ID kept in your browser. No names, emails or IP addresses are stored.{" "}
+          {/* A full page load, so the insights script reads the switch. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a href="/?insights=off" className="underline decoration-dotted underline-offset-2 hover:text-foreground">
+            Opt out
+          </a>
+          .
+        </p>
       </Container>
     </footer>
   );

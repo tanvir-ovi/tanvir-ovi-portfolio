@@ -73,7 +73,7 @@ function Shell({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Login({ onDone }: { onDone: () => void }) {
+export function Login({ onDone }: { onDone: () => void }) {
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);

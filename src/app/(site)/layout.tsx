@@ -2,6 +2,8 @@ import { Nav } from "@/components/Nav";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { Footer } from "@/components/Footer";
 import { MotionProvider } from "@/components/MotionProvider";
+import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/lib/data";
 
 const { seo, profile } = site;
@@ -83,6 +85,10 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Footer />
       </MotionProvider>
+      {/* Visitor insights (see public/insights.js) and Vercel Web Analytics.
+          Neither uses cookies or stores IP addresses. */}
+      <Script src="/insights.js" data-site="portfolio" strategy="afterInteractive" />
+      <Analytics />
     </>
   );
 }
