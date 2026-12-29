@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-29T14:00:00.000Z",
-  "version": 87,
+  "generatedAt": "2026-12-29T14:30:00.000Z",
+  "version": 88,
   "profile": {
     "name": "Tanvir Hossain Ovi",
     "website": "https://tanvir-hossain-ovi.me/",
@@ -78,19 +78,19 @@
         "rateSource": "https://www.bb.org.bd/econdata/exchange_rate/exchange_rate_03_12_2026.pdf",
         "termsSource": "https://www.hs.tmu.ac.jp/extra/download.html?d=assets%2Ffiles%2Fdownload%2F3542%2F202704_Application_guideline_en.pdf",
         "feesSource": "https://www.tmu.ac.jp/english/study_at_tmu",
-        "totalBdt": 3930930,
+        "totalBdt": 3968990,
         "stipendBdt": 2792340,
         "feeWaiverBdt": 1026650,
         "tuitionCovered": true,
         "airfareCovered": true,
         "airfare": {
-          "arrivalBdt": 62390,
-          "returnBdt": 49550,
-          "route": "Dhaka to Tokyo and Tokyo to Dhaka",
+          "arrivalBdt": 75000,
+          "returnBdt": 75000,
+          "route": "Dhaka to Tokyo and back",
           "checkedOn": "2026-12-29",
           "source": "https://www.google.com/travel/flights?q=one%20way%20flights%20from%20DAC%20to%20TYO%20on%202027-03-26&curr=BDT&hl=en"
         },
-        "airfareBdt": 111940
+        "airfareBdt": 150000
       }
     }
   ],
