@@ -32,6 +32,9 @@ const sections: Record<HomeSectionId, () => ReactNode> = {
 export default function Home() {
   return (
     <>
+      {/* The brain opens the page on desktop, so its surface is fetched together with
+          the page rather than after the scripts have run. */}
+      <link rel="preload" href="/brain-surface.bin" as="fetch" crossOrigin="anonymous" media="(min-width: 1024px)" />
       <Hero />
       {site.home.sections
         .filter((s) => s.visible && sections[s.id])

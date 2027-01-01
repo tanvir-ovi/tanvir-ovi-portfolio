@@ -9,7 +9,11 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     // Lets the service worker tell this site from a parking page (src/lib/site-url.ts).
-    return [{ source: "/:path*", headers: [{ key: "x-site", value: "tanvir-hossain-ovi" }] }];
+    return [
+      { source: "/:path*", headers: [{ key: "x-site", value: "tanvir-hossain-ovi" }] },
+      // The 3D brain never changes, so a returning visitor keeps it for a month.
+      { source: "/brain-surface.bin", headers: [{ key: "cache-control", value: "public, max-age=2592000" }] },
+    ];
   },
   async redirects() {
     return [
