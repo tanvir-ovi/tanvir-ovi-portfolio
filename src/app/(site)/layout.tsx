@@ -5,13 +5,14 @@ import { MotionProvider } from "@/components/MotionProvider";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/lib/data";
+import { DomainHandover } from "@/components/DomainHandover";
+import { FREE_URL, PRIMARY_URL, siteUrl } from "@/lib/site-url";
 
 const { seo, profile } = site;
-const SITE_URL = seo.siteUrl;
 
 // Structured data (JSON-LD): a linked graph of Person + WebSite + ProfilePage
 // so search engines resolve "Tanvir Hossain Ovi" / "Tanvir Ovi" to this site.
-const structuredData = {
+const structuredData = (SITE_URL: string) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -41,7 +42,8 @@ const structuredData = {
         name: seo.alumniOf,
       },
       knowsAbout: seo.knowsAbout,
-      sameAs: Object.values(profile.links).filter(Boolean),
+      // The other address of this site belongs here too, so both names resolve to one person.
+      sameAs: [...Object.values(profile.links).filter(Boolean), SITE_URL === FREE_URL ? PRIMARY_URL : FREE_URL],
     },
     {
       "@type": "WebSite",
@@ -62,14 +64,16 @@ const structuredData = {
       mainEntity: { "@id": `${SITE_URL}/#person` },
     },
   ],
-};
+});
 
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const data = JSON.stringify(structuredData(await siteUrl())).replace(/</g, "\\u003c");
   return (
     <>
+      <DomainHandover />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: data }}
       />
       <a
         href="#main-content"

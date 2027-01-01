@@ -6,7 +6,7 @@
     "location": "Chattogram, Bangladesh",
     "email": "tanvirhossainovi.eee@std.cu.ac.bd",
     "tagline": "I build deep learning systems that decode cognition, emotion, and identity from EEG. I also study how immersive environments change the way we think.",
-    "availability": "Open to PhD & research-master positions",
+    "availability": "Open to PhD positions",
     "orcidId": "0009-0001-8345-3843",
     "links": {
       "linkedin": "https://www.linkedin.com/in/tanvir-hossain-ovi/",
@@ -110,8 +110,12 @@
         "visible": true
       },
       {
-        "id": "kinetic",
+        "id": "explorer",
         "visible": true
+      },
+      {
+        "id": "kinetic",
+        "visible": false
       },
       {
         "id": "featured",
@@ -150,12 +154,12 @@
     },
     "stats": [
       {
-        "label": "Publications",
-        "value": "10"
+        "label": "Papers",
+        "value": "{papers}"
       },
       {
         "label": "Published Journal Papers",
-        "value": "4"
+        "value": "{journals}"
       },
       {
         "label": "IELTS Academic",
@@ -172,7 +176,7 @@
         {
           "kicker": "01 · Signal",
           "title": "Faint, noisy, and different in every person.",
-          "body": "Scalp EEG is a few microvolts of brain activity buried under eye blinks, muscle, and line noise. Every head reads it a little differently."
+          "body": "Scalp EEG is a few tens of microvolts of brain activity buried under eye blinks, muscle, and line noise. Every head reads it a little differently."
         },
         {
           "kicker": "02 · Clean",
@@ -218,6 +222,39 @@
         }
       ]
     },
+    "explorer": {
+      "eyebrow": "Try the result",
+      "title": "How much of a picture survives the trip from brain to image?",
+      "description": "AI can draw convincing pictures from brain signals, so I checked how much of the picture a person saw is really in them. Follow 200 photographs from the eye to the EEG to the drawing.",
+      "paperId": "lost-in-generation",
+      "steps": {
+        "shown": {
+          "label": "Shown",
+          "text": "Ten people looked at 200 photographs while their EEG was recorded."
+        },
+        "read": {
+          "label": "Read from the EEG",
+          "text": "A trained model picks the right photograph out of all 200 from the brain signal alone."
+        },
+        "drawn": {
+          "label": "Recognised in the drawing",
+          "text": "An image generator draws a picture from the same signal. Can the photograph still be picked out?"
+        }
+      },
+      "routeLabel": "How the drawing is made",
+      "routes": {
+        "direct": "Straight from the EEG",
+        "prior": "Through a diffusion prior",
+        "retrieval": "From similar training photos"
+      },
+      "everyone": "All ten people",
+      "peopleLabel": "Choose a person",
+      "gridLabel": "The 200 photographs as squares. Use the arrow keys to move between them.",
+      "hint": "One square is one photograph. Brighter means it was picked out for more people. Point at a square, or tap it, to see what it showed.",
+      "controlLabel": "Use the EEG of a different photograph",
+      "controlText": "The control. The drawings look just as realistic, but the right photograph is found about as often as by guessing.",
+      "note": "The percentages are averages over people, and guessing gets 0.5%. In the drawing step, a blue outline marks what the EEG carried and the violet fill marks what is left. Recordings are from the public THINGS-EEG2 dataset. The paper, Lost in Generation, is in preparation for ICMI 2027, and its code, models and scores are public."
+    },
     "kinetic": {
       "rowA": [
         "Electroencephalography",
@@ -243,14 +280,24 @@
       "description": "",
       "items": [
         {
+          "date": "30 Dec 2026",
+          "text": "Released the code, models and scores of Lost in Generation, a benchmark of how much of a seen picture survives EEG-to-image decoding.",
+          "link": "/#lost-in-generation"
+        },
+        {
           "date": "24 Dec 2026",
-          "text": "Admitted to the master's program in Computer Science and Engineering at Soonchunhyang University, South Korea, for Spring 2027 with a research scholarship. It covers tuition, the dormitory and a monthly stipend, worth about BDT 47.6 lakh over two years.",
-          "link": "https://tanvir-application-tracker.web.app/public#offers"
+          "text": "Admitted to the master's program in Computer Science and Engineering at Soonchunhyang University, South Korea, for Spring 2027 with a research scholarship that covers tuition, the dormitory and a monthly stipend.",
+          "link": ""
+        },
+        {
+          "date": "Dec 2026",
+          "text": "A co-authored study on recognising emotional Bangla words from imagined speech was submitted to IET Signal Processing.",
+          "link": "/research#bangla-imagined-speech"
         },
         {
           "date": "27 Nov 2026",
-          "text": "Accepted to the master's program in Physical Therapy at Tokyo Metropolitan University and awarded the Tokyo Global Partner Scholarship for April 2027 entry. It covers tuition, a monthly stipend and flights both ways, worth about BDT 39.7 lakh over two years.",
-          "link": "https://tanvir-application-tracker.web.app/public#offers"
+          "text": "Accepted to the master's program in Physical Therapy at Tokyo Metropolitan University and awarded the Tokyo Global Partner Scholarship for April 2027 entry. It covers tuition, a monthly stipend and flights both ways.",
+          "link": ""
         },
         {
           "date": "Nov 2026",
@@ -263,14 +310,9 @@
           "link": "/research#e-specid-person-identification"
         },
         {
-          "date": "Nov 2026",
-          "text": "Submitted a first-author study of focal and non-focal intracranial EEG classification to Knowledge-Based Systems.",
-          "link": "/research#recording-level-ieeg-fusion"
-        },
-        {
           "date": "Oct 2026",
-          "text": "Built Kotoba to practise a Japanese self-introduction, with audio, word recall and timed speaking rehearsal.",
-          "link": "https://tmu-rehearsal-studio.vercel.app/"
+          "text": "Built the first version of KanaTales, a free course for reading and writing Japanese from zero.",
+          "link": "https://kanatales.vercel.app"
         },
         {
           "date": "Oct 2026",
@@ -279,7 +321,7 @@
         },
         {
           "date": "Nov 2025",
-          "text": "Completed my BSc in Electrical and Electronic Engineering at the University of Chittagong, second in a class of 63.",
+          "text": "Received my BSc in Electrical and Electronic Engineering at the University of Chittagong, second in a class of 63.",
           "link": ""
         },
         {
@@ -292,7 +334,7 @@
     "gallery": {
       "eyebrow": "From signal to system",
       "title": "Inside the experimental setup",
-      "description": "Both conditions of the cognitive load study used the same 14-channel dry EEG headset, so the only variable was the display: a 2D laptop screen or a fully immersive VR headset.",
+      "description": "Both conditions of the cognitive load study used the same 14-channel EEG headset, so the only variable was the display: a 2D laptop screen or a fully immersive VR headset.",
       "items": [
         {
           "image": {
@@ -420,7 +462,7 @@
         {
           "name": "Synapse",
           "kind": "Encrypted application tracker",
-          "description": "The tracker I run my graduate applications on: university deadlines, professor replies and recommendation letters in one place. Records are encrypted and unlock only in the browser. A Wins page groups every professor who said yes by what they actually committed to, and an offer letter opens with its own ceremony.",
+          "description": "The tracker I run my graduate applications on: deadlines, professor replies, interview countdowns and expected decision dates in one place. Records are encrypted and unlock only in the browser. A Wins page groups every professor who said yes by what they actually committed to, and an offer letter opens with its own ceremony.",
           "tech": [
             "React",
             "TypeScript",
@@ -459,7 +501,7 @@
     },
     "header": {
       "eyebrow": "Research",
-      "title": "Ten papers on what EEG reveals, and what it hides",
+      "title": "What EEG reveals, and what it hides",
       "description": "From cognitive load in virtual reality to the frequency bands that separate mental state from personal identity, this is the published and in-progress work that shapes my research direction."
     },
     "published": {
@@ -468,7 +510,7 @@
     },
     "ongoing": {
       "title": "Selected ongoing research",
-      "note": "Manuscripts currently under peer review or submitted for publication. Titles and venues are listed; abstracts are kept private while the work is under review."
+      "note": "Manuscripts under review, submitted or in preparation. Abstracts stay private until the work is out."
     },
     "cta": {
       "title": "Curious about the methods behind these results?",
@@ -485,6 +527,7 @@
         "firstAuthor": true,
         "featured": true,
         "url": "https://www.sciencedirect.com/science/article/pii/S2666827026000666",
+        "links": [],
         "abstract": "A three-stage, three-week EEG study asking whether the same brain rhythms can classify mental states and identify individuals at the same time. Delta-band oscillations reached 86.9% accuracy on task classification but only 15.6 to 23.6% on person identification. Broadband signals reversed that pattern, hitting 69.9% authentication accuracy across sessions a week apart. Two-way ANOVA confirmed the split was structured rather than noise. Shared cognitive processes ride on slow cortical rhythms. Stable individual signatures live in the broader frequency bands instead."
       },
       {
@@ -497,18 +540,20 @@
         "firstAuthor": true,
         "featured": true,
         "url": "",
+        "links": [],
         "abstract": ""
       },
       {
         "id": "e-specid-person-identification",
         "title": "E-SpecID: Electrode-Wise Spectral Learning for Cross-Session EEG Person Identification",
-        "authors": "T. H. Ovi, A. M. M. Chowdhury, N. Siddique",
+        "authors": "T. H. Ovi, A. M. M. Chowdhury, K. McCreadie, N. Siddique",
         "venue": "Brain Theory and Intelligence Science",
         "year": "2026",
         "status": "Submitted",
         "firstAuthor": true,
         "featured": true,
         "url": "",
+        "links": [],
         "abstract": ""
       },
       {
@@ -521,6 +566,7 @@
         "firstAuthor": false,
         "featured": true,
         "url": "https://www.sciencedirect.com/science/article/pii/S2666827025001355",
+        "links": [],
         "abstract": "EEG signals from 20 participants imagining 26 English letters and 10 digits were used to train 1D CNN, BiLSTM, and hybrid CNN-BiLSTM models across five frequency bands. BiLSTM performed best, reaching 85.65% accuracy on digits within the delta band and 83.65% on letters within the alpha band. It is a step toward assistive communication for people with motor neuron disorders."
       },
       {
@@ -533,6 +579,7 @@
         "firstAuthor": false,
         "featured": false,
         "url": "https://www.sciencedirect.com/science/article/pii/S000169182501474X",
+        "links": [],
         "abstract": "EEG from 28 participants during WhatsApp audio and video calls shows video calls impose significantly higher cognitive load and mental fatigue than audio calls, growing with call duration. Theta-alpha ratio and Mahalanobis-distance fatigue analysis combined with ML classification (ROC-AUC > 0.90) gave convergent evidence that communication modality matters for real-world workload assessment."
       },
       {
@@ -545,6 +592,7 @@
         "firstAuthor": false,
         "featured": false,
         "url": "https://www.sciencedirect.com/science/article/pii/S0885230826001348",
+        "links": [],
         "abstract": "EEG from 25 participants imagining ten everyday Bangla words forms the first EEG word dataset in Bangla. After FIR band-pass filtering, ICA artifact removal and a split into six frequency bands, three models were compared: a baseline 1D CNN, the channel-attention EEGNet-SE and the pretrained transformer EEGPT. EEGPT reached the highest accuracy, 99.65% in the beta band. The work carries imagined speech decoding past vowels, digits and English words into a new language."
       },
       {
@@ -557,6 +605,7 @@
         "firstAuthor": true,
         "featured": false,
         "url": "",
+        "links": [],
         "abstract": ""
       },
       {
@@ -569,30 +618,59 @@
         "firstAuthor": true,
         "featured": true,
         "url": "",
+        "links": [],
         "abstract": ""
       },
       {
         "id": "bangla-imagined-speech",
-        "title": "Bangla Imagined Speech Using EEG to Understand Emotional Words",
+        "title": "EEG-Based Recognition and Classification of Emotional Bangla Words Using Imagined Speech Signals",
         "authors": "T. F. Arin, T. H. Ovi, M. F. Kader",
-        "venue": "Acta Psychologica",
+        "venue": "IET Signal Processing",
         "year": "2026",
         "status": "Submitted",
         "firstAuthor": false,
         "featured": false,
         "url": "",
+        "links": [],
+        "abstract": ""
+      },
+      {
+        "id": "lost-in-generation",
+        "title": "Lost in Generation: Benchmarking How Much of the Seen Image Survives EEG-to-Image Decoding",
+        "authors": "T. H. Ovi, M. Simsek, M. S. Uddin, A. M. M. Chowdhury",
+        "venue": "Prepared for the IEEE International Conference on Computing and Machine Intelligence (ICMI)",
+        "year": "2027",
+        "status": "In Preparation",
+        "firstAuthor": true,
+        "featured": true,
+        "url": "",
+        "links": [
+          {
+            "label": "Try the result",
+            "url": "/#lost-in-generation"
+          },
+          {
+            "label": "Code on GitHub",
+            "url": "https://github.com/tanvir-ovi/Lost-in-Generation"
+          },
+          {
+            "label": "Models on Hugging Face",
+            "url": "https://huggingface.co/Tanvir0vi/Lost-in-Generation"
+          }
+        ],
         "abstract": ""
       },
       {
         "id": "recording-level-ieeg-fusion",
-        "title": "Complementary Raw and Engineered Representations for Focal and Non-Focal Intracranial EEG Classification under a Recording-Separated Split",
+        "title": "Deep Learning Detection of Epileptogenic Intracranial EEG by Fusing Raw Signals with Engineered Spectral Features",
         "authors": "T. H. Ovi, A. M. M. Chowdhury, S. Shubbar, K. Watanabe, N. Siddique",
-        "venue": "Knowledge-Based Systems",
+        "venue": "",
         "year": "2026",
-        "status": "Submitted",
+        "status": "In Preparation",
         "firstAuthor": true,
-        "featured": true,
+        "featured": false,
         "url": "",
+        "links": [],
         "abstract": "A leakage-controlled recording-level study on all 7,500 recordings in the Bern-Barcelona intracranial EEG dataset. CSRA-EF Net pairs a shared cross-channel raw-signal encoder with a 280-dimensional engineered-feature branch through token cross-attention, reaching 96.27% accuracy and 0.994 AUC across three training seeds."
       }
     ]
@@ -604,7 +682,7 @@
     },
     "header": {
       "eyebrow": "Experience",
-      "title": "Five years of measuring minds",
+      "title": "Measuring minds since 2023",
       "description": "From robotics competitions to EEG laboratories, here is the education, research roles, and skills behind the work."
     },
     "education": {
@@ -612,7 +690,7 @@
       "title": "Bachelor of Science, Electrical & Electronic Engineering",
       "institution": "University of Chittagong, Bangladesh",
       "degree": "BSc in Electrical and Electronic Engineering",
-      "period": "Jan 2020 to Nov 2025",
+      "period": "Jan 2020 to Aug 2025",
       "cgpaLabel": "CGPA",
       "cgpa": "3.78 / 4.00",
       "meritLabel": "Merit position",
@@ -635,7 +713,7 @@
           "bullets": [
             "Preprocessing EEG recordings, designing neural network architectures, feature selection, statistical validation, and drafting manuscripts.",
             "Supervised by Dr. A M Mahmud Chowdhury, with Dr. Nazmul Siddique of Ulster University, UK, co-supervising the neural signal work.",
-            "First author on the four studies produced during the appointment."
+            "First author on all six studies from the appointment."
           ]
         },
         {
@@ -648,18 +726,29 @@
           "mode": "In person",
           "bullets": [
             "Recorded EEG from participants for four studies: the VR thesis, imagined Bangla words, emotionally valenced Bangla words, and audio vs. video calls.",
-            "BSc thesis: designed a VR vs. laptop video learning protocol and recorded 30 participants on a 14-channel Emotiv EPOC X. VR lowered cognitive load by 21% and raised engagement by 59%."
+            "BSc thesis: designed a VR vs. laptop video learning protocol and recorded 30 participants on a 14-channel Emotiv EPOC X. Cognitive load (theta-to-alpha ratio) was significantly lower in the VR group."
           ]
         }
       ]
     },
     "studies": {
       "eyebrow": "Research experience",
-      "title": "Four studies on what EEG really carries across sessions, channels, and people",
+      "title": "Five studies on what EEG really carries across sessions, channels, and people",
       "items": [
         {
+          "id": "eeg-to-image",
+          "title": "From EEG to Image: How Much of the Seen Picture Survives",
+          "period": "2026",
+          "bullets": [
+            "Built a benchmark on THINGS-EEG2 that follows the same 200 unseen images from the EEG vector to the drawn picture and asks at every step which image was shown.",
+            "Trained four EEG encoders in two image embedding spaces for 10 subjects, 240 training runs in all, and scored 50,000 generated pictures.",
+            "Showed that EEG vectors identify 28.50% of the images, against 0.5% by chance, while the pictures drawn directly from them identify only 6.45%.",
+            "Repeated every score with the EEG of another image, and found that CLIP similarity still keeps 73% to 81% of its value, so similarity alone does not show that the EEG was used."
+          ]
+        },
+        {
           "id": "cross-channel-ieeg",
-          "title": "Complementary Raw and Engineered Representations for Focal and Non-Focal iEEG Classification",
+          "title": "Detecting Epileptogenic Intracranial EEG with Raw Signals and Engineered Features",
           "period": "2026",
           "bullets": [
             "Designed a recording-level evaluation protocol that prevents windows from the same Bern-Barcelona recording from appearing across training and test splits.",
@@ -675,7 +764,7 @@
             "Investigated cross-session performance degradation in EEG-based emotion recognition by analyzing the SEED-IV dataset across three weekly recording sessions per participant.",
             "Implemented variance decomposition and two-way ANOVA, which placed 80.1% of the explained variance in the participant-by-emotion interaction, so cross-session variability reflects structured individual differences rather than random noise.",
             "Conducted brain-behavior correlation analysis and hierarchical clustering to identify distinct user phenotypes affecting cross-session model generalization.",
-            "Developed phenotype-aware calibration that raised cross-session accuracy from 39.96% to 88.71%, outperforming uniform correction methods."
+            "Developed phenotype-aware calibration that raised cross-session accuracy from 39.96% to 91.92%, outperforming uniform correction methods."
           ]
         },
         {
@@ -697,7 +786,7 @@
             "Designed an experimental protocol comparing cognitive load during 360° VR immersive viewing versus 2D laptop display with 30 participants using a 14-channel Emotiv EPOC X.",
             "Developed a preprocessing pipeline incorporating bandpass filtering, ICA artifact rejection, and signal normalization, then extracted Theta-Alpha Ratio, Engagement Index, and Beta-Alpha Ratio.",
             "Performed statistical validation using MANOVA and ANOVA with FDR correction and built classification models with SVM, Random Forest, and kNN using five-fold cross validation.",
-            "Demonstrated that VR environments reduced cognitive load by 21% while increasing engagement by 59%, achieving 83.5% classification accuracy with TAR identified as the optimal marker."
+            "Found significantly lower cognitive load (theta-to-alpha ratio) in the VR group, and reached 83.5% classification accuracy."
           ]
         }
       ]
@@ -855,9 +944,9 @@
       "During my third year at the University of Chittagong, I was tutoring a high school student one evening when his older brother walked in. He was a senior in my department, and he started talking about his research on decoding Bengali words from EEG signals. He mentioned BrainGate, the US program where paralyzed participants had typed full sentences using only signals recorded from their motor cortex. I could not stop thinking about it. I joined his research group the following week, and EEG has been at the center of my academic life ever since.",
       "My early projects looked at imagined speech and cognitive load. Somewhere along the way I started noticing something stranger. The same brain rhythms that are excellent at telling you what someone is thinking are often terrible at telling you who that person is. Delta band signals classify mental tasks at close to 87 percent accuracy but barely clear 20 percent when the goal shifts to recognizing the individual. Broadband signals do the opposite. That gap became the question behind most of my recent papers, and it eventually led to a phenotype-aware model that lifted cross-session emotion recognition from about 40 percent to almost 92 percent.",
       "All of this came out of a 14-channel consumer headset running on a university budget, while labs elsewhere worked with 64-channel systems and proper shielded rooms. That constraint forced a certain kind of discipline. You learn to pull real signal out of limited data instead of throwing more hardware at the problem, and that habit has stuck with me.",
-      "Before EEG, I was building robots. My team won the Robo Soccer Competition at EEE Fest in 2023, and we placed second the year before that. Debugging a system in real time, under a deadline, with a crowd watching, turned out to be decent preparation for debugging a preprocessing pipeline at two in the morning before a submission deadline.",
-      "I finished my BSc in November 2025. Since July of that year I have been a remote research assistant in the Biometric Intelligence and Vision Laboratory at the State University of New York, Canton, supervised by Dr. A M Mahmud Chowdhury, with Dr. Nazmul Siddique of Ulster University co-supervising the neural signal work. That appointment is where most of my recent first-author papers come from, including the move from scalp EEG into intracranial recordings.",
-      "Alongside the lab work I am applying to graduate research positions, mostly PhD and a few research master's programs, across several countries. The plan after that has not changed in a while. I want to come back to Bangladesh and start a small lab focused on assistive brain-computer interfaces, beginning with patients who have motor neuron disease and currently get very little support in our health system. The papers, the applications, the late nights with noisy EEG recordings, all of it is really in service of that."
+      "Before EEG, I was building robots. My team won the Robo Soccer Competition at EEE Fest in 2023, after finishing as second runner-up the year before. Debugging a system in real time, under a deadline, with a crowd watching, turned out to be decent preparation for debugging a preprocessing pipeline at two in the morning before a submission deadline.",
+      "I received my BSc in November 2025. Since July of that year I have been a remote research assistant in the Biometric Intelligence and Vision Laboratory at the State University of New York, Canton, supervised by Dr. A M Mahmud Chowdhury, with Dr. Nazmul Siddique of Ulster University co-supervising the neural signal work. That appointment is where most of my recent first-author papers come from, including the move from scalp EEG into intracranial recordings.",
+      "Alongside the lab work I am applying to PhD programs in several countries. The plan after that has not changed in a while. I want to come back to Bangladesh and start a small lab focused on assistive brain-computer interfaces, beginning with patients who have motor neuron disease and currently get very little support in our health system. The papers, the applications, the late nights with noisy EEG recordings, all of it is really in service of that."
     ],
     "portrait": {
       "src": "/images/portrait.jpg",
@@ -874,7 +963,7 @@
         "alt": "Tanvir Hossain Ovi holding his bound BSc thesis"
       },
       "quote": "EEG-Based Cognitive Load Analysis in Immersive Virtual Reality and Laptop-Based Video Learning Environments.",
-      "body": "My bound undergraduate thesis, Department of Electrical & Electronic Engineering, University of Chittagong (2024). Thirty participants watched the same video on a 2D laptop or in 360° VR while wearing a 14-channel headset. Immersion lowered cognitive load and raised engagement. That was the first question that pulled me into reading the mind from its signals."
+      "body": "My bound undergraduate thesis, Department of Electrical & Electronic Engineering, University of Chittagong (2024). Thirty participants watched the same video on a 2D laptop or in 360° VR while wearing a 14-channel headset. Cognitive load was lower in VR. That was the first question that pulled me into reading the mind from its signals."
     },
     "facts": [
       {
@@ -890,7 +979,7 @@
       {
         "icon": "target",
         "label": "Status",
-        "value": "Research assistant, SUNY Canton (remote). Open to PhD and research master's positions"
+        "value": "Research assistant, SUNY Canton (remote). Open to PhD positions"
       }
     ],
     "cvPrompt": "Want the formal version with full publication list and references?",

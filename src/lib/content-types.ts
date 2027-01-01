@@ -2,7 +2,7 @@
 // file, and the /admin editor reads and writes it, so keep the two in step:
 // a new field here needs a matching entry in src/components/admin/schema.ts.
 
-export type PubStatus = "Published" | "Accepted" | "Presented" | "Under Review" | "Submitted";
+export type PubStatus = "Published" | "Accepted" | "Presented" | "Under Review" | "Submitted" | "In Preparation";
 export type Accent = "cyan" | "violet";
 export type FactIcon = "location" | "language" | "target" | "school" | "briefcase" | "sparkle";
 
@@ -42,6 +42,8 @@ export interface Publication {
   featured?: boolean;
   url?: string;
   abstract?: string;
+  /** Code, models, an interactive figure. Site paths and web addresses both work. */
+  links?: { label: string; url: string }[];
 }
 
 export interface ResearchExperience {
@@ -78,6 +80,7 @@ export type HomeSectionId =
   | "snapshot"
   | "insideTheWork"
   | "focus"
+  | "explorer"
   | "kinetic"
   | "featured"
   | "news"
@@ -147,6 +150,19 @@ export interface SiteContent {
       beats: { kicker: string; title: string; body: string }[];
     };
     focus: Heading & { areas: { title: string; description: string }[] };
+    explorer: Required<Heading> & {
+      paperId: string;
+      steps: Record<"shown" | "read" | "drawn", { label: string; text: string }>;
+      routeLabel: string;
+      routes: Record<"direct" | "prior" | "retrieval", string>;
+      everyone: string;
+      peopleLabel: string;
+      gridLabel: string;
+      hint: string;
+      controlLabel: string;
+      controlText: string;
+      note: string;
+    };
     kinetic: { rowA: string[]; rowB: string[] };
     featured: { eyebrow: string; title: string; allLabel: string };
     news: Heading & { items: { date: string; text: string; link: string }[] };

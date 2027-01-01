@@ -1,16 +1,15 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/lib/data";
+import { siteUrl } from "@/lib/site-url";
 
-const SITE_URL = site.seo.siteUrl;
-
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const base = await siteUrl();
   return {
     rules: {
       userAgent: "*",
       allow: "/",
       disallow: ["/admin", "/api/"],
     },
-    sitemap: `${SITE_URL}/sitemap.xml`,
-    host: SITE_URL,
+    sitemap: `${base}/sitemap.xml`,
+    host: base,
   };
 }

@@ -268,7 +268,7 @@ export const panels: Panel[] = [
         subtitleKey: "label",
         newItem: { label: "Label", value: "0" },
         max: 4,
-        help: "Plain numbers count up when they scroll into view. Values with a slash, like 3.78/4.0, appear as written.",
+        help: "Write {papers} for the number of publications and {journals} for the published ones, and the site counts them itself. Anything else appears as written.",
         fields: [
           { type: "text", key: "value", label: "Value", required: true },
           { type: "text", key: "label", label: "Label", required: true },
@@ -327,6 +327,51 @@ export const panels: Panel[] = [
           { type: "textarea", key: "description", label: "Description", required: true, rows: 3 },
         ],
       },
+    ],
+  },
+  {
+    id: "home-explorer",
+    group: "Home page",
+    title: "Interactive result",
+    description: "The 200 squares from the Lost in Generation paper. The numbers come from the released results and are not edited here.",
+    icon: "flask",
+    root: "home.explorer",
+    href: "/#lost-in-generation",
+    fields: [
+      { type: "text", key: "eyebrow", label: "Small label", required: true },
+      { type: "text", key: "title", label: "Title", required: true },
+      { type: "textarea", key: "description", label: "Intro", required: true, rows: 3 },
+      {
+        type: "object",
+        key: "steps",
+        label: "Steps",
+        fields: (["shown", "read", "drawn"] as const).map((key, i) => ({
+          type: "object" as const,
+          key,
+          label: `Step ${i + 1}`,
+          fields: [
+            { type: "text" as const, key: "label", label: "Name", required: true },
+            { type: "textarea" as const, key: "text", label: "Text", required: true, rows: 2 },
+          ],
+        })),
+      },
+      { type: "text", key: "routeLabel", label: "Label above the drawing methods", required: true },
+      {
+        type: "object",
+        key: "routes",
+        label: "Drawing methods",
+        fields: [
+          { type: "text", key: "direct", label: "Direct", required: true },
+          { type: "text", key: "prior", label: "Diffusion prior", required: true },
+          { type: "text", key: "retrieval", label: "Retrieval", required: true },
+        ],
+      },
+      { type: "text", key: "everyone", label: "Button for all people", required: true },
+      { type: "text", key: "hint", label: "Hint under the squares", required: true },
+      { type: "text", key: "controlLabel", label: "Control switch", required: true },
+      { type: "textarea", key: "controlText", label: "Control explanation", required: true, rows: 2 },
+      { type: "textarea", key: "note", label: "Note at the bottom", required: true, rows: 3 },
+      { type: "text", key: "paperId", label: "Anchor id of the paper", required: true, format: "slug", help: "Its links appear under the note." },
     ],
   },
   {
@@ -532,12 +577,13 @@ export const panels: Panel[] = [
           firstAuthor: true,
           featured: false,
           url: "",
+          links: [],
           abstract: "",
         },
         fields: [
           { type: "text", key: "title", label: "Title", required: true },
           { type: "text", key: "authors", label: "Authors", required: true },
-          { type: "text", key: "venue", label: "Journal or conference", required: true },
+          { type: "text", key: "venue", label: "Journal or conference", help: "Leave empty while no venue is decided." },
           { type: "text", key: "year", label: "Year", required: true },
           {
             type: "select",
@@ -549,11 +595,26 @@ export const panels: Panel[] = [
               { value: "Presented", label: "Presented" },
               { value: "Under Review", label: "Under review" },
               { value: "Submitted", label: "Submitted" },
+              { value: "In Preparation", label: "In preparation" },
             ],
           },
           { type: "toggle", key: "firstAuthor", label: "First author" },
           { type: "toggle", key: "featured", label: "Feature on home page" },
           { type: "text", key: "url", label: "Paper link", format: "url" },
+          {
+            type: "list",
+            key: "links",
+            label: "Other links",
+            itemLabel: "Link",
+            titleKey: "label",
+            subtitleKey: "url",
+            help: "Code, models or a page on this site.",
+            newItem: { label: "Code", url: "" },
+            fields: [
+              { type: "text", key: "label", label: "Text", required: true },
+              { type: "text", key: "url", label: "Address", required: true, format: "url" },
+            ],
+          },
           { type: "textarea", key: "abstract", label: "Abstract", rows: 5, help: "Shown for Published, Accepted and Presented papers." },
           { type: "text", key: "id", label: "Anchor id", required: true, format: "slug", autoFrom: "title", help: "Used in links like /research#anchor-id. Filled from the title if left empty." },
         ],
@@ -907,6 +968,7 @@ export const HOME_SECTIONS: { id: string; label: string }[] = [
   { id: "snapshot", label: "Numbers strip" },
   { id: "insideTheWork", label: "Inside the work (video)" },
   { id: "focus", label: "Research focus" },
+  { id: "explorer", label: "Interactive result" },
   { id: "kinetic", label: "Moving words" },
   { id: "featured", label: "Featured publications" },
   { id: "news", label: "News" },
@@ -1078,7 +1140,7 @@ export function lintContent(content: unknown): Problem[] {
     out.push({ path: "research.publications", panel: "research-pubs", message: "No publication is featured, so the home page publication list is empty." });
   const stats = (getPath(c, "home.stats") as { label: string; value: string }[]) ?? [];
   const pubStat = stats.find((s) => /^publications?$/i.test(s.label.trim()));
-  if (pubStat && Number(pubStat.value) !== pubs.length)
+  if (pubStat && !pubStat.value.includes("{") && Number(pubStat.value) !== pubs.length)
     out.push({ path: "home.stats", panel: "home-stats", message: `The numbers strip says ${pubStat.value} publications, but the list has ${pubs.length}.` });
   const published = pubs.filter((p) => p.status === "Published").length;
   const journalStat = stats.find((s) => /published/i.test(s.label));

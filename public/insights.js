@@ -2,7 +2,7 @@
  * Visitor insights for Tanvir's sites (portfolio, Namira's portfolio, the
  * application tracker). One small script, no cookies, no third parties.
  *
- *   <script defer src="https://tanvir-hossain-ovi.me/insights.js" data-site="namira"></script>
+ *   <script defer src="https://tanvir-hossain-ovi.vercel.app/insights.js" data-site="namira"></script>
  *
  * What it sends: the page address and title, the site that linked here, the
  * ?from= / utm_ tags on the link, screen size, language, time zone, and a

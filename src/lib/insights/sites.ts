@@ -13,7 +13,7 @@ export const TRACKED_SITES: TrackedSite[] = [
     key: "portfolio",
     label: "Portfolio",
     url: "https://tanvir-hossain-ovi.me",
-    hosts: ["tanvir-hossain-ovi.me", "www.tanvir-hossain-ovi.me", "tanvir-ovi-portfolio.vercel.app"],
+    hosts: ["tanvir-hossain-ovi.me", "www.tanvir-hossain-ovi.me", "tanvir-hossain-ovi.vercel.app", "tanvir-ovi-portfolio.vercel.app"],
   },
   {
     key: "namira",

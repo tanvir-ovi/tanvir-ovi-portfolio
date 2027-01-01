@@ -94,11 +94,32 @@ Every push to the `main` branch redeploys the site automatically.
 
 ## Domain
 
-The production domain is **https://tanvir-hossain-ovi.me** (primary). `www.tanvir-hossain-ovi.me`
-should be configured in Vercel to redirect to the primary domain. The canonical URL,
-Open Graph URL, sitemap (`/sitemap.xml`), robots (`/robots.txt`), and structured data all
-use the primary domain via `SITE_URL` in `src/app/layout.tsx`, `src/app/sitemap.ts`, and
-`src/app/robots.ts`. To change domains later, update those three files.
+The site answers at two addresses:
+
+| Address | Cost | Role |
+|---|---|---|
+| **https://tanvir-hossain-ovi.me** | paid, Namecheap, expires 3 July 2027 | main address while it is renewed |
+| **https://tanvir-hossain-ovi.vercel.app** | free | always works, same pages |
+
+A domain that has lapsed shows Namecheap's parking page and cannot send anybody
+anywhere, so the move to the free address happens before that. `src/lib/site-url.ts`
+reads the expiry date from the .me registry once a day. When the date is less than
+45 days away and the domain has not been renewed:
+
+- visitors on the .me address are sent to the same page on the free address
+  (`src/components/DomainHandover.tsx`);
+- canonical links, share cards, the sitemap and structured data switch to the free
+  address, which gives search engines six weeks to follow;
+- a small service worker (`/sw.js`, `src/app/sw.js/route.ts`) keeps doing this for
+  people who have visited before, even after the domain has stopped working.
+
+**Renewing the domain undoes all of it within a day, with no change here.** Update
+`RECORDED_EXPIRY` in `src/lib/site-url.ts` after a renewal; it is only used when the
+registry cannot be reached. Use the free address wherever a link cannot be changed
+later, such as a PDF.
+
+To move to another paid domain, change the site address in the admin panel
+(Search and sharing) and the expiry date in that file.
 
 ## Build
 

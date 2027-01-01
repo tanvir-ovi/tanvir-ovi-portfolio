@@ -46,7 +46,7 @@ export function FeaturedPublications() {
                     {pub.title}
                   </h3>
                   <p className="mt-1.5 text-sm text-foreground-muted">
-                    {pub.venue} · {pub.year}
+                    {[pub.venue, pub.year].filter(Boolean).join(" · ")}
                   </p>
                 </div>
                 <ArrowRight

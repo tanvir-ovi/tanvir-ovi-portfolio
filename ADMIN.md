@@ -1,7 +1,9 @@
 # Site editor (/admin)
 
 Every word, link, number and photo on the site lives in `src/content/site.json`.
-The editor at **https://tanvir-hossain-ovi.me/admin** edits that file. Publishing
+The editor at **https://tanvir-hossain-ovi.me/admin** (or
+**https://tanvir-hossain-ovi.vercel.app/admin**, which works even if the paid domain
+lapses) edits that file. Publishing
 commits it to `main` on GitHub, and Vercel rebuilds the live site in about a minute.
 
 ## One-time setup on Vercel
@@ -98,7 +100,7 @@ device, browser, OS, language and hour of the week. Times are Dhaka time.
 tracked link" box builds these. Every visit through that link appears under
 "Your tracked links" with when it was opened and from which city.
 
-**How it works.** Each site loads `https://tanvir-hossain-ovi.me/insights.js`
+**How it works.** Each site loads `https://tanvir-hossain-ovi.vercel.app/insights.js`
 with a `data-site` name. It sends page views and time-on-page beacons to
 `/api/track`, which stores them in the `site-visitors` Neon Postgres database
 (connected in Vercel → Storage, `DATABASE_URL`). Only the sites listed in
@@ -106,7 +108,7 @@ with a `data-site` name. It sends page views and time-on-page beacons to
 add this tag to its pages:
 
 ```html
-<script defer src="https://tanvir-hossain-ovi.me/insights.js" data-site="tracker"></script>
+<script defer src="https://tanvir-hossain-ovi.vercel.app/insights.js" data-site="tracker"></script>
 ```
 
 **Privacy.** No cookies. Country and city come from Vercel's network edge; the

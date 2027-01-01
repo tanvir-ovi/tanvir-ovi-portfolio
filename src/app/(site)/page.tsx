@@ -7,6 +7,7 @@ import { News } from "@/components/home/News";
 import { ExperimentGallery } from "@/components/home/ExperimentGallery";
 import { SelectedBuilds } from "@/components/home/SelectedBuilds";
 import { NeuralDive } from "@/components/home/NeuralDive";
+import { LostInGeneration } from "@/components/home/LostInGeneration";
 import { KineticBand } from "@/components/home/KineticBand";
 import { Recognition } from "@/components/home/Recognition";
 import { CtaBanner } from "@/components/CtaBanner";
@@ -18,6 +19,7 @@ const sections: Record<HomeSectionId, () => ReactNode> = {
   snapshot: () => <ResearchSnapshot />,
   insideTheWork: () => <NeuralDive />,
   focus: () => <FocusAreas />,
+  explorer: () => <LostInGeneration />,
   kinetic: () => <KineticBand />,
   featured: () => <FeaturedPublications />,
   news: () => <News />,

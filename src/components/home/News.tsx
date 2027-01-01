@@ -4,7 +4,7 @@ import { site } from "@/lib/data";
 import { Container } from "../ui/Container";
 import { SectionHeading } from "../ui/SectionHeading";
 import { Reveal } from "../ui/Reveal";
-import journey from "@/content/journey.json";
+import { PapersAtAGlance } from "./PapersAtAGlance";
 
 /* A short dated log of milestones, edited from the admin panel. Internal links
  * use client navigation; anything else opens in a new tab. */
@@ -21,19 +21,7 @@ export function News() {
             title={news.title}
             description={news.description || undefined}
           />
-          <div className="mt-8 rounded-2xl border border-border bg-surface-elevated/30 p-6">
-            <p className="text-sm font-medium text-accent-strong">Graduate application journey</p>
-            <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-5">
-              {[
-                [journey.totals.professorsContacted, "Outreach contacts"],
-                [journey.totals.submitted, "Universities applied to"],
-                [journey.totals.accepted, "Admission offers"],
-                [journey.totals.scholarships, "Scholarships awarded"],
-              ].map(([value, label]) => <div key={label}><strong className="block text-3xl font-medium tabular-nums text-foreground">{typeof value === "number" ? value.toLocaleString("en-US") : value}</strong><span className="mt-1 block text-sm text-foreground-muted">{label}</span></div>)}
-            </div>
-            <p className="mt-5 text-sm leading-relaxed text-foreground-muted">Verified acceptances, scholarship values in BDT, and the outreach behind them.</p>
-            <a href="https://tanvir-application-tracker.web.app/public" className="mt-5 inline-flex rounded-full border border-border px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-accent-strong hover:text-accent-strong">Explore the public journey</a>
-          </div>
+          <PapersAtAGlance />
         </div>
 
         <Reveal as="ol" className="mt-12 border-t border-border lg:mt-1">

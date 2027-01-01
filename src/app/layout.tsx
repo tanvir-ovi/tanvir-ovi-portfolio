@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IBM_Plex_Sans, IBM_Plex_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/data";
+import { siteUrl } from "@/lib/site-url";
 
 // Body / UI — a precise technical grotesque, on-brand for a scientist.
 const ibmPlexSans = IBM_Plex_Sans({
@@ -33,15 +34,19 @@ const newsreader = Newsreader({
 
 const { seo, profile } = site;
 
-export const metadata: Metadata = {
+// The address depends on whether the paid domain is still ours, so this is a
+// function: see src/lib/site-url.ts.
+export async function generateMetadata(): Promise<Metadata> {
+  const base = await siteUrl();
+  return {
   title: {
     default: seo.title,
     template: seo.titleTemplate,
   },
   description: seo.description,
-  metadataBase: new URL(seo.siteUrl),
+  metadataBase: new URL(base),
   applicationName: profile.name,
-  authors: [{ name: profile.name, url: seo.siteUrl }],
+  authors: [{ name: profile.name, url: base }],
   creator: profile.name,
   publisher: profile.name,
   category: "science",
@@ -65,7 +70,7 @@ export const metadata: Metadata = {
     title: seo.title,
     description: seo.shareDescription,
     type: "website",
-    url: seo.siteUrl,
+    url: base,
     siteName: profile.name,
     locale: "en_US",
   },
@@ -74,7 +79,8 @@ export const metadata: Metadata = {
     title: seo.title,
     description: seo.twitterDescription,
   },
-};
+  };
+}
 
 export default function RootLayout({
   children,

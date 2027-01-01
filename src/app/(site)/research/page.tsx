@@ -18,7 +18,7 @@ const published = publications.filter(
   (p) => ["Published", "Accepted", "Presented"].includes(p.status)
 );
 const ongoing = publications.filter(
-  (p) => p.status === "Under Review" || p.status === "Submitted"
+  (p) => ["Under Review", "Submitted", "In Preparation"].includes(p.status)
 );
 
 function GroupHeading({

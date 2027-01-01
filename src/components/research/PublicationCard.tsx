@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CaretDown, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import Link from "next/link";
 import type { Publication } from "@/lib/data";
 import { StatusBadge } from "../ui/Badge";
 import { Reveal } from "../ui/Reveal";
@@ -11,8 +12,8 @@ export function PublicationCard({ pub, delay = 0 }: { pub: Publication; delay?: 
   const [open, setOpen] = useState(false);
   const panelId = useId();
 
-  // Abstracts are shown only for work that is out in the world. Papers under
-  // review or submitted list the title and venue but keep the abstract private.
+  // Abstracts are shown only for work that is out in the world. Everything
+  // else lists the title and venue but keeps the abstract private.
   const isPublic = ["Published", "Accepted", "Presented"].includes(pub.status);
   const showAbstract = Boolean(pub.abstract) && isPublic;
 
@@ -63,7 +64,24 @@ export function PublicationCard({ pub, delay = 0 }: { pub: Publication; delay?: 
             </h3>
 
             <p className="mt-3 text-sm leading-relaxed text-foreground-muted">{pub.authors}</p>
-            <p className="mt-1 text-sm text-foreground-faint">{pub.venue}</p>
+            {pub.venue ? <p className="mt-1 text-sm text-foreground-faint">{pub.venue}</p> : null}
+
+            {pub.links?.length ? (
+              <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+                {pub.links.map((l) => {
+                  const look = "text-accent-strong underline-offset-4 transition-colors hover:text-accent hover:underline";
+                  return l.url.startsWith("/") ? (
+                    <Link key={l.url} href={l.url} className={look}>
+                      {l.label}
+                    </Link>
+                  ) : (
+                    <a key={l.url} href={l.url} target="_blank" rel="noreferrer" className={look}>
+                      {l.label}
+                    </a>
+                  );
+                })}
+              </p>
+            ) : null}
 
             {pub.url ? (
               <a
