@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, DownloadSimple } from "@phosphor-icons/react/dist/ssr";
@@ -23,8 +23,24 @@ export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  // "waiting" holds the desktop copy for the brain's opening; "ready" means the
+  // brain arrived in time; "late" means the copy stopped waiting for it.
+  const [brainState, setBrainState] = useState<"waiting" | "ready" | "late">("waiting");
+  const copyReleased = useRef(false);
+  const markBrainReady = useCallback(() => setBrainState((s) => (s === "waiting" ? "ready" : s)), []);
+  // On a slow connection the brain (three.js plus its mesh) can take several
+  // seconds, so the copy waits only briefly. A brain that arrives after that
+  // skips its centre-stage opening and fades in at rest beside the copy.
+  useEffect(() => {
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
+    const timeout = window.setTimeout(() => {
+      copyReleased.current = true;
+      setBrainState((s) => (s === "waiting" ? "late" : s));
+    }, 2000);
+    return () => window.clearTimeout(timeout);
+  }, []);
 
-  // Desktop and mobile get different hero compositions (full-bleed vs a
+  // Desktop and mobile get different hero compositions (full-bleed glide vs a
   // dedicated framed panel), so we mount only the one that matches the viewport.
   const [isDesktop, setIsDesktop] = useState<boolean | null>(null);
   useEffect(() => {
@@ -93,10 +109,12 @@ export function Hero() {
   }
 
   // Text entrance (masked line reveal, blur-to-sharp copy) is pure CSS in
-  // globals.css, so it starts with the first paint and never waits for the brain.
+  // globals.css, so it starts with the first paint instead of after hydration.
+  // On desktop it holds briefly for the brain (data-brain-ready).
   return (
     <section
       ref={sectionRef}
+      data-brain-ready={brainState === "waiting" ? "false" : brainState === "late" ? "late" : "true"}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className="hero-intro relative overflow-hidden"
@@ -111,21 +129,21 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      {/* Keeps the copy on solid dark where the brain reaches behind it. */}
+      {/* Fade the reading-column scrim in only as the brain leaves the centre. */}
       <div
         data-hero-desktop-scrim
         className="pointer-events-none absolute inset-y-0 left-0 z-[1] hidden w-[60%] bg-gradient-to-r from-background via-background/85 to-transparent lg:block"
         aria-hidden="true"
       />
 
-      {/* Desktop gives the brain a full-bleed canvas; it fades in beside the copy. */}
+      {/* Desktop gives the brain a full-bleed canvas with a rightward glide. */}
       {!reduce && isDesktop === true ? (
         <motion.div
           style={{ scale: brainScale, opacity: brainOpacity }}
           className="pointer-events-none absolute inset-0 motion-reduce:hidden"
           aria-hidden="true"
         >
-          <NeuralBrain pointer={pointer} variant="desktop" />
+          <NeuralBrain pointer={pointer} variant="desktop" onReady={markBrainReady} skipIntro={copyReleased} />
         </motion.div>
       ) : null}
 

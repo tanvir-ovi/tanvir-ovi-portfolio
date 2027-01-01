@@ -268,7 +268,7 @@ export const panels: Panel[] = [
         subtitleKey: "label",
         newItem: { label: "Label", value: "0" },
         max: 4,
-        help: "Write {papers} for the number of publications and {journals} for the published ones, and the site counts them itself. Anything else appears as written.",
+        help: "Write {papers} for the number of publications and {journals} for the published ones, and the site counts them itself. Plain numbers count up when they scroll into view. Values with a slash, like 3.78/4.0, appear as written.",
         fields: [
           { type: "text", key: "value", label: "Value", required: true },
           { type: "text", key: "label", label: "Label", required: true },

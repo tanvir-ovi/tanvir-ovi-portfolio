@@ -294,8 +294,10 @@ html.lenis body {
 }
 
 /* Hero entrance: masked line rise for the headline, blur-to-sharp for the
-   supporting copy. CSS runs from the first paint and waits for nothing,
-   so the name and the headline are there before the 3D brain has loaded. */
+   supporting copy. CSS runs from the first paint, so phones never flash the
+   copy before hydration. Desktop holds the sequence (for 2 s at most) until
+   the 3D brain has drawn its first frame, then lets the lines land as it
+   glides right. */
 .hero-intro {
   --hero-start: 0.1s;
 }
@@ -308,16 +310,37 @@ html.lenis body {
 .hero-intro [data-hero-line] {
   animation: hero-line 1.15s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--hero-start) + 0.15s + var(--i, 0) * 0.14s) both;
 }
-/* The introduction is readable from the first frame. Opacity only: a blur can
-   stall while the brain is being prepared. */
 .hero-intro [data-hero-para] {
-  animation: hero-para 0.6s cubic-bezier(0.25, 1, 0.5, 1) calc(var(--hero-start) + 0.3s) both;
+  animation: hero-para 0.9s cubic-bezier(0.25, 1, 0.5, 1) calc(var(--hero-start) + 0.62s) both;
 }
 .hero-intro [data-hero-cta] {
   animation: hero-cta 0.7s cubic-bezier(0.25, 1, 0.5, 1) calc(var(--hero-start) + 0.8s) both;
 }
 .hero-intro [data-hero-meta] {
   animation: hero-meta 0.7s cubic-bezier(0.25, 1, 0.5, 1) calc(var(--hero-start) + 0.94s) both;
+}
+@media (min-width: 1024px) {
+  .hero-intro {
+    --hero-start: 1.7s;
+  }
+  /* The brain is still loading, so the copy stops waiting for its glide */
+  .hero-intro[data-brain-ready="late"] {
+    --hero-start: 0.15s;
+  }
+}
+/* Phones show the introduction from the first frame as a soft ghost that
+   sharpens, rather than holding the main paragraph fully invisible. */
+@media (max-width: 1023.98px) {
+  .hero-intro [data-hero-para] {
+    animation-name: hero-para-soft;
+    animation-delay: calc(var(--hero-start) + 0.4s);
+  }
+}
+/* Without scripting the brain never mounts, so only hold when JS can release it */
+@media (min-width: 1024px) and (scripting: enabled) {
+  .hero-intro[data-brain-ready="false"] :is([data-hero-desktop-scrim], [data-hero-overline], [data-hero-line], [data-hero-para], [data-hero-cta], [data-hero-meta]) {
+    animation-play-state: paused;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-intro :is([data-hero-desktop-scrim], [data-hero-scrim], [data-hero-overline], [data-hero-line], [data-hero-para], [data-hero-cta], [data-hero-meta]) {
@@ -334,7 +357,10 @@ html.lenis body {
   from { transform: translateY(118%); }
 }
 @keyframes hero-para {
-  from { opacity: 0.35; }
+  from { opacity: 0; transform: translateY(18px); filter: blur(10px); }
+}
+@keyframes hero-para-soft {
+  from { opacity: 0.3; transform: translateY(14px); filter: blur(4px); }
 }
 @keyframes hero-cta {
   from { opacity: 0; transform: translateY(14px) scale(0.985); }

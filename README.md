@@ -38,9 +38,10 @@ impulses, curved trails and node-arrival flashes. The lower brainstem is
 lengthened for a clear medullary silhouette; this is a stylized illustration,
 not a clinical model or measured neural activity.
 
-The copy appears with the first paint and never waits for the 3D scene. On
-desktop the brain fades in beside it at its resting position once it has loaded;
-pointer tilt and a slow rotation stay active.
+On desktop the brain opens large and centred, rotates, then glides right and
+shrinks into its resting position. The copy and reading-column scrim enter only
+after the 3D scene is ready, with a timeout fallback for unavailable graphics.
+Pointer tilt and ambient rotation remain active after the opening.
 Geometry is served in a compact binary file, with its format documented in
 `public/brain-surface.LICENSE.txt`. The old point-cloud asset remains for history
 but is no longer loaded.
