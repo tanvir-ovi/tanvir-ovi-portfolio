@@ -79,7 +79,7 @@ function GridFloor({ pointer }: { pointer: PointerRef }) {
   );
 }
 
-function BrainScene({ data, pointer, variant, onReady, skipIntro }: { data: BrainSurface; pointer: PointerRef; variant: "desktop" | "mobile"; onReady?: () => void; skipIntro?: RefObject<boolean> }) {
+function BrainScene({ data, pointer, variant }: { data: BrainSurface; pointer: PointerRef; variant: "desktop" | "mobile" }) {
   const { viewport } = useThree();
   const group = useRef<THREE.Group>(null);
   const state = useRef({ time: 0, spin: 0, tiltX: 0, tiltY: 0, started: false, startedAt: 0 });
@@ -107,14 +107,12 @@ function BrainScene({ data, pointer, variant, onReady, skipIntro }: { data: Brai
     if (!s.started) {
       s.started = true;
       s.startedAt = performance.now();
-      // The copy is already showing, so start at the resting pose (the spin the
-      // opening glide would have built up) instead of sweeping across the text.
-      if (skipIntro?.current) { s.startedAt -= 5000; s.spin = 0.83; }
-      onReady?.();
+      // On desktop the copy is already showing beside it, so the brain starts at
+      // its resting pose. On phones it turns into place under the copy.
+      if (variant === "desktop") { s.startedAt -= 5000; s.spin = 0.83; }
     }
     // Match the copy's wall-clock timeline even when the GPU drops frames.
     s.time = (performance.now() - s.startedAt) / 1000;
-    // Hold a large centred brain, then make one continuous rotating glide.
     const p = Math.min(Math.max((s.time - 0.65) / 3.1, 0), 1);
     const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
     if (variant === "mobile") {
@@ -124,10 +122,8 @@ function BrainScene({ data, pointer, variant, onReady, skipIntro }: { data: Brai
       g.position.set(0, 0.23, 0);
       g.scale.setScalar(fit * (1.1 - ease * 0.1));
     } else {
-      g.position.set(viewport.width * 0.225 * e, 0.22, 0);
-      const openingScale = Math.min(1.64, viewport.width / 3.0, viewport.height / 2.48);
-      const restingScale = Math.min(0.98, viewport.width * 0.44 / 2.65);
-      g.scale.setScalar(THREE.MathUtils.lerp(openingScale, restingScale, e));
+      g.position.set(viewport.width * 0.225, 0.22, 0);
+      g.scale.setScalar(Math.min(0.98, viewport.width * 0.44 / 2.65));
     }
     s.spin += delta * (p < 1 ? 0.32 - e * 0.24 : 0.055);
     const ease = 1 - Math.exp(-3 * delta);
@@ -205,7 +201,7 @@ class WebGLBoundary extends Component<{ fallback: ReactNode; children: ReactNode
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
-export function NeuralBrain({ pointer, variant = "desktop", onReady, skipIntro }: { pointer: PointerRef; variant?: "desktop" | "mobile"; onReady?: () => void; skipIntro?: RefObject<boolean> }) {
+export function NeuralBrain({ pointer, variant = "desktop" }: { pointer: PointerRef; variant?: "desktop" | "mobile" }) {
   const host = useRef<HTMLDivElement>(null);
   const [data, setData] = useState<BrainSurface | null>(null);
   const [failed, setFailed] = useState(false);
@@ -234,7 +230,7 @@ export function NeuralBrain({ pointer, variant = "desktop", onReady, skipIntro }
       {failed ? fallback : data ? (
         <WebGLBoundary fallback={fallback}>
           <Canvas dpr={variant === "mobile" ? [1, 1.25] : [1, 1.75]} frameloop={active ? "always" : "never"} camera={{ position: [0, 0, 5.2], fov: 45 }} gl={{ antialias: true, alpha: true }} className="!pointer-events-none animate-[hero-fade_0.9s_ease-out_both]">
-            <BrainScene data={data} pointer={pointer} variant={variant} onReady={onReady} skipIntro={skipIntro} />
+            <BrainScene data={data} pointer={pointer} variant={variant} />
           </Canvas>
         </WebGLBoundary>
       ) : null}
