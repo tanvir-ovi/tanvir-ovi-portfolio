@@ -333,7 +333,7 @@ export const panels: Panel[] = [
     id: "home-explorer",
     group: "Home page",
     title: "Interactive result",
-    description: "The 200 squares from the Lost in Generation paper. The numbers come from the released results and are not edited here.",
+    description: "The 200 squares from the Lost in Generation paper. It shows only when switched on under the home page sections. The numbers come from the released results and are not edited here.",
     icon: "flask",
     root: "home.explorer",
     href: "/#lost-in-generation",
